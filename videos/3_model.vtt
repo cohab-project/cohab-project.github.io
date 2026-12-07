@@ -1,0 +1,94 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:08.685
+Inside CoHAB, a perception module reads each posed frame, and three modules update the background, human and object beliefs.
+
+2
+00:00:11.885 --> 00:00:18.380
+For the input, CoHAB takes an RGB frame with its camera pose, and the previous belief in three parts.
+
+3
+00:00:21.680 --> 00:00:28.005
+For the perception module, a frozen DINOv3 encoder first turns the frame into patch features.
+
+4
+00:00:28.705 --> 00:00:34.250
+A depth head predicts depth, and an instance decoder predicts object masks and categories.
+
+5
+00:00:34.950 --> 00:00:40.963
+A pose head, fine-tuned from Multi-HMR, estimates the person's 3D body pose.
+
+6
+00:00:44.263 --> 00:00:47.851
+For the background module, only the background pixels are kept.
+
+7
+00:00:48.551 --> 00:00:53.291
+An amodal head predicts the background hidden behind the person and the object.
+
+8
+00:00:53.991 --> 00:00:58.060
+They update a sparse voxel map, decoded into 3D Gaussians.
+
+9
+00:00:58.760 --> 00:01:02.666
+A learned optimizer updates the map from its rendering errors.
+
+10
+00:01:05.966 --> 00:01:12.339
+For the human module, the person's re-identification descriptors are matched to its gallery of humans.
+
+11
+00:01:13.039 --> 00:01:17.336
+LHM decodes the person's avatar into 3D Gaussians.
+
+12
+00:01:18.036 --> 00:01:21.568
+A histogram filter tracks the person's location.
+
+13
+00:01:21.618 --> 00:01:25.783
+Its learned motion model spreads the prior over the free floor of the map.
+
+14
+00:01:26.483 --> 00:01:31.811
+A new detection and the visible empty floor then collapse it to where the person stands.
+
+15
+00:01:35.111 --> 00:01:40.939
+For the objects module, the detected object is first linked to a stored one by its shape and appearance.
+
+16
+00:01:41.639 --> 00:01:44.999
+A prior adapted from TRELLIS completes its voxels.
+
+17
+00:01:45.049 --> 00:01:48.200
+Observed ones are grey, imagined ones purple.
+
+18
+00:01:48.900 --> 00:01:57.176
+A learned optimizer refits the latents of the observed voxels, and a frozen SAM 3D decoder turns them into Gaussians.
+
+19
+00:01:58.626 --> 00:02:04.795
+Its location filter reads the human location map to predict where the object may have moved.
+
+20
+00:02:04.845 --> 00:02:08.124
+Seen again, it collapses to its observed place.
+
+21
+00:02:11.424 --> 00:02:15.959
+For the Gaussian renderer, all parts form the new belief, which it renders.
+
+22
+00:02:16.009 --> 00:02:19.118
+Rendering errors drive both learned optimizers.
+
+23
+00:02:19.818 --> 00:02:23.177
+The new belief then becomes the prior for the next frame.
+

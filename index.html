@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoHAB Supplementary Material</title>
+<meta name="referrer" content="no-referrer">
+<style>
+/* Layout: academic project-page style (centred hero title + dark pill buttons, then one section per topic in a
+   1100px column with a left-aligned serif title), light only. Offline: system fonts only, inline SVG icons, no external resources. */
+:root {
+  --page: #ffffff;
+  --band: #fafafa;
+  --soft: #f5f5f5;
+  --text: #4a4a4a;
+  --title: #363636;
+  --muted: #7a7a7a;
+  --button: #363636;
+  --button-text: #ffffff;
+  --rule: #ededed;
+  --line: #e3e3e3;
+  --link: #485fc7;
+  --people: #d9762b;
+  --objects: #7e4bb0;
+  --diag: #3e64a8;
+  --emb: #2e6246;
+  --sans: "Google Sans", "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", Times, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 16px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img, video, svg { max-width: 100%; }
+a { color: var(--link); }
+.container, .wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.button:focus-visible, video:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--link); outline-offset: 2px;
+}
+
+/* hero */
+.hero { padding-block: 64px 12px; text-align: center; }
+.publication-title {
+  margin: 0 auto;
+  max-width: 980px;
+  font: 600 clamp(30px, 4.6vw, 48px)/1.125 var(--sans);
+  color: var(--title);
+  text-wrap: balance;
+}
+.publication-authors {
+  margin: 18px 0 0;
+  font: 400 20px/1.4 var(--sans);
+  color: var(--text);
+}
+.publication-authors a { color: var(--link, #3273dc); text-decoration: none; }
+.publication-authors a:hover { text-decoration: underline; }
+.publication-authors .au { white-space: nowrap; }
+.publication-affils { margin: 6px 0 0; font: 400 17px/1.4 var(--sans); color: var(--muted); }
+.publication-affils span + span::before { content: ", "; }
+.publication-note { margin: 2px 0 0; font: 400 14px/1.4 var(--sans); color: var(--muted); }
+.publication-venue { margin: 4px 0 0; font: 400 16px/1.4 var(--sans); color: var(--muted); }
+/* research question under the title block (as in the reference site): italic serif, the key words on soft fills */
+.publication-question { margin: 26px auto 4px; max-width: 34em; font: italic 400 clamp(19px, 1.8vw, 23px)/1.5 var(--serif); color: var(--title); text-wrap: balance; }
+.publication-question .hl { font-style: normal; padding: .02em .25em .06em; border-radius: .28em; color: var(--title); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.publication-question .hl.p { background: #fdf0e6; }
+.publication-question .hl.o { background: #f2ecf8; }
+.publication-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-text);
+  font: 500 16px/1.2 var(--sans);
+  text-decoration: none;
+  border: 1px solid var(--button);
+}
+.button:hover { background: #2a2a2a; }
+.button svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
+.teaser { margin: 84px 0 0; }
+.teaser img { display: block; width: 100%; height: auto; }
+
+/* sections */
+.section { padding-block: 40px; scroll-margin-top: 12px; }
+.section + .section { border-top: 1px solid var(--rule); }
+.title {
+  margin: 0 0 14px;
+  text-align: left;
+  font: 700 32px/1.2 var(--serif);
+  color: var(--title);
+  text-wrap: balance;
+}
+.content { text-align: justify; hyphens: auto; }
+.content p { margin: 0 0 14px; }
+.video-frame { margin-top: 6px; }
+video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+}
+.sound-note { margin: 12px 0 0; font: 400 15px/1.5 var(--sans); color: var(--muted); }
+
+/* benchmark: task tabs (D1-E2), one example each, in the task colours */
+.bench-ex { margin-top: 16px; }
+/* task tabs: folder tabs on one baseline; the selected tab opens into the panel below it (coloured top edge = its suite) */
+.bench-tabs { display: flex; align-items: flex-end; gap: 0 18px; overflow-x: auto; overflow-y: hidden; box-shadow: inset 0 -1px 0 #cfcfcf; scrollbar-width: thin; }
+.bench-tabs .grp { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.bench-tabs .grp-name { padding-left: 3px; font: 600 12.5px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.bench-tabs .grp.d .grp-name { color: var(--diag); }
+.bench-tabs .grp.e .grp-name { color: var(--emb); }
+.bench-tabs .row { display: flex; gap: 4px; align-items: flex-end; }
+.bench-tabs button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 72px; max-width: 152px; padding: 9px 13px;
+                     border: 1px solid #d6d6d6; border-bottom-color: #cfcfcf; border-radius: 8px 8px 0 0; background: #f2f2f2;
+                     font: 500 14px/1.2 var(--sans); color: #666; cursor: pointer; text-align: left; white-space: normal; }
+.bench-tabs button:hover { background: #fafafa; color: var(--title); }
+.bench-tabs button b { font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+.bench-tabs button.d b { color: var(--diag); }
+.bench-tabs button.e b { color: var(--emb); }
+.bench-tabs button[aria-selected="true"] { background: #fff; color: var(--title); font-weight: 600; border-color: #cfcfcf; border-bottom-color: #fff; padding-top: 7px; }
+.bench-tabs button.d[aria-selected="true"] { border-top: 3px solid var(--diag); }
+.bench-tabs button.e[aria-selected="true"] { border-top: 3px solid var(--emb); }
+.bench-panel { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 32px; align-items: center;
+               border: 1px solid #cfcfcf; border-top: 0; border-radius: 0 0 10px 10px; padding: 22px 18px 18px; }
+.bench-img a { display: block; cursor: zoom-in; }
+.bench-img img { display: block; width: 100%; height: auto; }
+.bench-text .suite { margin: 0 0 6px; font: 600 14px/1.2 var(--sans); }
+.bench-text .suite.d { color: var(--diag); }
+.bench-text .suite.e { color: var(--emb); }
+.bench-name { margin: 0 0 18px; display: flex; align-items: center; gap: 12px; font: 700 27px/1.25 var(--serif); color: var(--title); }
+.bench-name .tid { flex: none; padding: 5px 9px; border-radius: 4px; color: #fff; font: 700 16px/1 var(--sans); }
+.bench-name .tid.d { background: var(--diag); }
+.bench-name .tid.e { background: var(--emb); }
+.bench-text .qa { margin: 0 0 14px; font: 400 18px/1.55 var(--body); color: var(--text); }
+.bench-text .qa b { margin-right: 5px; font-weight: 700; }
+.bench-text .qa b.d { color: var(--diag); }
+.bench-text .qa b.e { color: var(--emb); }
+.sym.ppl { color: #e07a1f; }
+.sym.obj { color: var(--objects); }
+.bench-cap { margin: 14px 0 0; font: 400 15px/1.55 var(--body); color: var(--text); text-align: justify; hyphens: auto; }
+@media (max-width: 760px) {
+  .bench-panel { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
+  .bench-name { font-size: 22px; margin-bottom: 12px; }
+  .bench-text .qa { font-size: 16px; }
+  .bench-cap { text-align: left; }
+  .bench-tabs button { padding: 8px 11px; font-size: 13.5px; min-height: 68px; }
+  .bench-tabs button[aria-selected="true"] { padding-top: 6px; }
+  .task-panel { padding: 8px; }
+}
+
+/* qualitative results: subsections, clip grids (silent, looping), full-width task videos */
+.subsection { margin-top: 30px; scroll-margin-top: 12px; }
+.subtitle {
+  margin: 0 0 8px;
+  text-align: left;
+  font: 700 23px/1.3 var(--serif);
+  color: var(--title);
+}
+.clip-grid { display: grid; gap: 16px 14px; margin-top: 12px; }
+.clip-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.clip-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.clip { margin: 0; min-width: 0; }
+.clip video { background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+.clip-grid.cols-4 .clip video { aspect-ratio: 3 / 2; }
+.clip figcaption { margin-top: 6px; text-align: center; font: 400 15px/1.4 var(--body); color: var(--text); }
+.task-ex { margin-top: 14px; }
+.task-panel { border: 1px solid #cfcfcf; border-top: 0; border-radius: 0 0 10px 10px; padding: 14px; }
+.task-panel video { background: #fff; border: 1px solid var(--rule); }
+
+/* comparing models: case tabs (folder tabs), one model selector, two subsections (titles on the page) with one video each;
+   the task (question + images) is page text above the solving video; the shared solving steps sit under it */
+.cmp2 { margin-top: 16px; }
+.cmp2 .models { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 14px 16px 6px; }
+.cmp2 .models .lbl { font: 600 14px/1 var(--sans); color: var(--title); margin-right: 4px; }
+.cmp2 .models button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dbdbdb; background: #fff; padding: 6px 15px; border-radius: 999px;
+  font: 500 14.5px/1.2 var(--sans); color: var(--title); cursor: pointer; }
+.cmp2 .models button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c0392b; }
+.cmp2 .models button.ours::before { background: #2e7d32; }
+.cmp2 .models button[aria-selected="true"] { background: var(--button); border-color: var(--button); color: #fff; }
+.cmp2 .panel { border: 1px solid #cfcfcf; border-top: 0; border-radius: 0 0 10px 10px; padding: 4px 0 18px; }
+.cmp2 .sub { padding: 14px 16px 0; }
+.cmp2 .sub + .sub { margin-top: 10px; }
+.cmp2 .sub h3 { margin: 4px 0 10px; font: 700 21px/1.3 var(--serif); color: var(--title); }
+.cmp2 .sub video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+.cmp2 .task { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin: 0 0 12px; padding: 12px 14px; background: var(--soft);
+  border: 1px solid var(--line); border-radius: 8px; }
+.cmp2 .task .tq { flex: 1 1 260px; min-width: 0; }
+.cmp2 .task .when { font: 600 12px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cmp2 .task .question { margin: 5px 0 0; font: 500 17px/1.45 var(--body); color: var(--title); }
+.cmp2 .task .timgs { display: flex; flex-wrap: wrap; gap: 10px; }
+.cmp2 .task figure { margin: 0; width: 148px; }
+.cmp2 .task img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.cmp2 .task figcaption { margin-top: 4px; font: 400 13px/1.3 var(--sans); color: var(--muted); text-align: center; }
+.cmp2 .beats { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 10px 0 0; padding: 0; }
+.cmp2 .beats button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dbdbdb; background: #fff; border-radius: 999px; padding: 3px 12px 3px 3px;
+  font: 500 13.5px/1.2 var(--sans); color: var(--text); cursor: pointer; }
+.cmp2 .beats .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--soft); font: 600 12px/1 var(--sans); color: var(--title); }
+.cmp2 .beats button.on { border-color: var(--title); color: var(--title); }
+.cmp2 .beats button.on .n { background: var(--button); color: #fff; }
+@media (max-width: 560px) { .cmp2 .task figure { width: calc(50% - 5px); } .cmp2 .task .question { font-size: 16px; } }
+/* case tabs: neutral folder tabs (cases, not task types) */
+.bench-tabs button.c b { color: var(--title); }
+.bench-tabs button.c[aria-selected="true"] { border-top: 3px solid var(--title); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* interactive explorer */
+.explorer { margin-top: 18px; border: 1px solid #dbdbdb; border-radius: 10px; overflow: hidden; background: #fff; }
+.controls { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--rule); background: var(--band); }
+.ctl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; min-width: 0; }
+.ctl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.ctl-label { min-width: 5.9em; font: 600 15px/1 var(--sans); color: var(--title); }
+/* on/off switch next to the view tabs (3D view only): show only the background */
+.ix-toggle { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #dbdbdb; background: #fff; padding: 6px 15px; border-radius: 999px;
+             font: 500 14.5px/1.2 var(--sans); color: var(--title); cursor: pointer; }
+.ix-toggle:hover { border-color: #b5b5b5; }
+.ix-toggle .box { position: relative; width: 14px; height: 14px; flex: none; border: 1.6px solid currentColor; border-radius: 3px; }
+.ix-toggle[aria-pressed="true"] { background: var(--button); border-color: var(--button); color: var(--button-text); }
+.ix-toggle[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 3.5px; height: 7.5px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); }
+.ix-note { margin: 0; flex: 1 1 260px; min-width: 0; font: 400 14.5px/1.45 var(--body); color: var(--text); }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.seg button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #dbdbdb; background: #fff; padding: 6px 15px; border-radius: 999px;
+              font: 500 14.5px/1.2 var(--sans); color: var(--title); cursor: pointer; }
+.seg button:hover { border-color: #b5b5b5; }
+.seg button[aria-selected="true"] { background: var(--button); border-color: var(--button); color: var(--button-text); }
+.seg button.kind-object::before, .seg button.kind-human::before { content: ""; width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--objects); }
+.seg button.kind-human::before { background: var(--people); }
+.ix-stage { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px; padding: 16px 18px 6px; }
+.ix-pane { margin: 0; min-width: 0; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.ix-pane.ego { grid-row: 1 / span 2; }
+.ix-cap { flex: none; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 10px;
+          background: var(--band); border-bottom: 1px solid var(--line); font: 500 13.5px/1 var(--sans); color: var(--title); white-space: nowrap; }
+.ix-cap .nm { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ix-cap .val { flex: none; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.ix-cap .short { display: none; }
+.ix-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
+.ix-pane.ego .ix-img { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; }
+.ix-img img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; user-select: none; -webkit-user-select: none; }
+.ix-pane.ego .ix-img img { position: absolute; inset: 0; object-fit: cover; }
+.ix-img img.sprite { max-width: none; object-fit: fill; will-change: transform; }
+.ix-empty { position: absolute; inset: 0; width: 100%; border: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center;
+            text-align: center; padding: 12px; font: 400 14.5px/1.35 var(--body); color: var(--muted); background: var(--soft); cursor: pointer; }
+.ix-empty[disabled] { cursor: default; }
+.ix-empty .go { color: var(--link); font-size: 13.5px; text-decoration: underline; text-underline-offset: 2px; }
+.ix-chip { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 4px;
+           background: rgba(54, 54, 54, .72); color: #fff; font: 500 12.5px/1.55 var(--sans); pointer-events: none; white-space: nowrap; }
+.ix-chip svg { width: 13px; height: 13px; flex: none; }
+.ix-img.rotatable { cursor: grab; touch-action: pan-y; }
+.ix-img.rotatable.dragging { cursor: grabbing; }
+.ix-time { padding: 8px 18px 4px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.ix-play { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--button); background: var(--button); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--button-text); }
+.ix-play:hover { background: #2a2a2a; }
+.ix-play svg { width: 15px; height: 15px; fill: currentColor; }
+.ix-play .pause { display: none; }
+.ix-play.playing .play { display: none; }
+.ix-play.playing .pause { display: block; }
+.ix-slider { position: relative; min-width: 0; padding-top: 10px; }
+.ix-slider input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; --p: 0%; }
+.ix-slider input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--button) var(--p), #dbdbdb var(--p)); }
+.ix-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid var(--button); }
+.ix-slider input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #dbdbdb; }
+.ix-slider input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--button); }
+.ix-slider input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--button); }
+.ix-marks { position: relative; height: 10px; margin-top: 3px; }
+.ix-marks i { position: absolute; top: 2px; display: block; }
+.ix-marks .iv { height: 5px; border-radius: 3px; background: var(--people); opacity: .9; }
+.ix-marks .ev { width: 8px; height: 8px; top: 1px; margin-left: -4px; border-radius: 50%; background: var(--objects); }
+.ix-marks .ev.dim { background: #c8c8c8; width: 6px; height: 6px; top: 2px; margin-left: -3px; }
+.ix-marks i { cursor: pointer; }
+.ix-marks i::before { content: ""; position: absolute; inset: -6px -3px; }
+.ix-marks .ev::before { inset: -6px; }
+.ix-marks i:hover { filter: brightness(.85); }
+.ix-slider { position: relative; }
+.ix-tip { position: absolute; top: calc(100% + 3px); z-index: 3; padding: 3px 9px; border-radius: 4px; background: rgba(54, 54, 54, .94); color: #fff;
+          font: 500 12.5px/1.45 var(--sans); white-space: nowrap; pointer-events: none; }
+.ix-key { position: absolute; right: 8px; top: 8px; display: inline-flex; gap: 10px; padding: 2px 8px; border-radius: 4px;
+          background: rgba(255, 255, 255, .92); border: 1px solid var(--line); font: 500 12px/1.6 var(--sans); color: var(--text); pointer-events: none; }
+.ix-key span { display: inline-flex; align-items: center; gap: 5px; }
+.ix-key i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.ix-readout { text-align: right; min-width: 7.5em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ix-readout .t { font: 600 16px/1.2 var(--sans); color: var(--title); }
+.ix-readout .tot { margin-left: 4px; font-size: 13px; color: var(--muted); }
+.ix-moments { display: flex; align-items: center; gap: 8px 12px; padding: 6px 18px 4px; min-width: 0; }
+.ix-moments .list { display: flex; flex-wrap: wrap; gap: 6px 8px; min-width: 0; }
+.mom { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid #dbdbdb; border-radius: 999px; background: #fff;
+       font: 400 13.5px/1.3 var(--body); color: var(--text); cursor: pointer; white-space: nowrap; }
+.mom:hover { border-color: #b5b5b5; }
+.mom i { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--muted); }
+.mom.k-object i { background: var(--objects); }
+.mom.k-human i { background: var(--people); }
+.mom b { font-weight: 600; color: var(--title); font-variant-numeric: tabular-nums; }
+.mom.on { border-color: var(--button); box-shadow: inset 0 0 0 1px var(--button); color: var(--title); }
+.ix-last { margin: 0; padding: 4px 18px 12px; min-height: 1.6em; font: 400 14.5px/1.5 var(--body); color: var(--muted); }
+.ix-last b { font-weight: 600; color: var(--text); }
+.ix-last.now b { color: var(--title); }
+.ix-foot { display: flex; flex-direction: column; gap: 7px; padding: 11px 18px 13px; border-top: 1px solid var(--rule); background: var(--band); font: 400 13.5px/1.5 var(--body); color: var(--muted); }
+.ix-foot .row { display: flex; align-items: baseline; gap: 6px 14px; }
+.ix-foot .grp { flex: none; width: 5.8em; font: 600 13.5px/1.2 var(--sans); color: var(--title); }
+.ix-foot .items { display: flex; flex-wrap: wrap; gap: 6px 16px; min-width: 0; flex: 1; }
+.ix-foot .sw { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ix-foot .sw.note { font-style: italic; }
+.ix-foot i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.ix-foot i.ring { border-radius: 50%; background: transparent; border: 2px solid; }
+.ix-foot i.dot { width: 9px; height: 9px; border-radius: 50%; }
+/* 3D scene layout: the model's splat belief in the left pane, the robot's view as an inset */
+.ix-img canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #14151a; touch-action: none; cursor: grab; }
+.ix-img canvas:active { cursor: grabbing; }
+.ix-img canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--link); }
+.ix-inset-wrap { position: absolute; right: 10px; bottom: 10px; width: 22%; min-width: 92px; margin: 0; border-radius: 6px; overflow: hidden; background: #fff;
+                 box-shadow: 0 0 0 2px #fff, 0 3px 10px rgba(0, 0, 0, .25); pointer-events: none; }
+.ix-inset-wrap img.ix-inset { position: static !important; display: block; width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; object-fit: cover; }
+.ix-inset-wrap figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 6px; background: rgba(54, 54, 54, .72); color: #fff; font: 500 11px/1.5 var(--sans); text-align: center; }
+.ix-nobox { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); padding: 3px 10px; border-radius: 4px; background: rgba(255, 255, 255, .95);
+            border: 1px solid #dbdbdb; color: var(--text); font: 500 12.5px/1.5 var(--sans); white-space: nowrap; pointer-events: none; }
+.ix-foot i.box { width: 12px; height: 12px; border-radius: 1px; background: transparent; border: 1.5px solid; }
+.ix-foot i.cam { width: 0; height: 0; border-radius: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 10px solid #3ee6ff; background: none; }
+.ix-foot i.trail { width: 22px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(47, 107, 255, .35), #3ee6ff); }
+@media (pointer: coarse) { .ix-img canvas { touch-action: pan-y; } }
+.ix-views { position: absolute; left: 10px; top: 10px; display: inline-flex; gap: 6px; }
+.ix-views button { border: 1px solid #dbdbdb; background: rgba(255, 255, 255, .95); padding: 5px 13px; border-radius: 999px; font: 500 13px/1.2 var(--sans); color: var(--title); cursor: pointer; }
+.ix-views button[aria-pressed="true"] { background: var(--button); border-color: var(--button); color: var(--button-text); }
+.ix-help { position: absolute; left: 10px; bottom: 10px; max-width: calc(78% - 20px); white-space: normal; padding: 3px 10px; border-radius: 4px; background: rgba(54, 54, 54, .72); color: #fff; font: 500 12.5px/1.5 var(--sans); pointer-events: none; }
+.ix-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #14151a; color: #c9ccd3; font: 400 15px/1.4 var(--body); }
+.noscript-note { padding: 18px; text-align: center; color: var(--muted); }
+/* hover card in the 3D view: the object under the mouse (category, pose, size, belief) */
+.ix-card { position: absolute; left: 0; top: 0; z-index: 3; min-width: 176px; max-width: 300px; padding: 8px 11px 9px; border-radius: 8px; pointer-events: none;
+           background: rgba(255, 255, 255, .97); border: 1px solid #d6d6d6; box-shadow: 0 6px 18px rgba(0, 0, 0, .28); font: 400 12.5px/1.45 var(--body); color: var(--text); }
+.ix-card .t { margin: 0; font: 600 14px/1.3 var(--sans); color: var(--title); }
+.ix-card .s { margin: 1px 0 6px; font: 500 11.5px/1.3 var(--sans); color: var(--muted); }
+.ix-card .s i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--objects); vertical-align: 0; }
+.ix-card .s.human i { background: var(--people); }
+.ix-card dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 0; }
+.ix-card dt { color: var(--muted); }
+/* moving objects: the turn handle on the selected object's ring (drawn by the page, picked by the viewer) and the undo chip */
+.ix-rot-h { position: absolute; left: 0; top: 0; z-index: 2; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none;
+            display: flex; align-items: center; justify-content: center; background: #fff; color: #b26b00; border: 2px solid #ffb02e; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.ix-rot-h[hidden] { display: none; }
+.ix-rot-h svg { width: 17px; height: 17px; }
+.ix-undo { position: absolute; right: 10px; top: 10px; z-index: 2; border: 1px solid #ffb02e; background: rgba(255, 255, 255, .96); padding: 5px 13px; border-radius: 999px;
+           font: 500 13px/1.2 var(--sans); color: var(--title); cursor: pointer; }
+.ix-undo:hover { background: #fff6e6; }
+.ix-card dd { margin: 0; color: var(--title); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* footer */
+.footer {
+  margin-top: 24px;
+  background: var(--band);
+  padding-block: 40px 56px;
+  text-align: center;
+  font: 400 14px/1.6 var(--body);
+  color: var(--muted);
+}
+.footer p { margin: 0; }
+
+@media (max-width: 900px) {
+  .clip-grid.cols-3, .clip-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .clip-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
+  .subtitle { font-size: 20px; }
+}
+@media (max-width: 460px) {
+  .clip-grid.cols-4 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .hero { padding-block: 40px 8px; }
+  .teaser { margin-top: 48px; }
+  .publication-authors { font-size: 18px; }
+  .publication-question { margin-top: 20px; font-size: 17px; }
+  .title { font-size: 26px; }
+  .section { padding-block: 32px; }
+  .content { text-align: left; }
+  /* explorer: robot view and shape side by side, the map full width */
+  .controls { padding: 12px; }
+  .ctl { width: 100%; }
+  .ctl-label { display: none; }
+  .seg { display: flex; width: 100%; }
+  .seg button { flex: 1 1 auto; justify-content: center; padding: 7px 12px; font-size: 13px; white-space: nowrap; }
+  .ix-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; padding: 12px 12px 4px; }
+  .ix-pane.ego { grid-row: auto; }
+  .ix-pane.ego .ix-img { flex: none; aspect-ratio: 4 / 3; }
+  .ix-pane.loc { grid-column: 1 / -1; }
+  .ix-cap { height: 28px; font-size: 12px; padding: 0 7px; }
+  .ix-cap .long { display: none; }
+  .ix-cap .short { display: inline; }
+  .ix-chip { font-size: 11px; padding: 1px 6px; left: 5px; bottom: 5px; }
+  .ix-time { padding: 6px 12px 2px; gap: 10px; }
+  .ix-readout { min-width: 0; }
+  .ix-readout .tot { display: none; }
+  .ix-moments { padding: 6px 12px 4px; }
+  .ix-moments > .ctl-label { display: none; }
+  .ix-moments .list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .ix-last { padding: 4px 12px 10px; }
+  .ix-foot { padding: 10px 12px 12px; }
+  .ix-foot .row { flex-direction: column; gap: 6px; }
+}
+/* explorer: 3D layout on phones */
+@media (max-width: 640px) {
+  .ix-stage.three .ix-pane.ego { grid-column: 1 / -1; }
+  .ix-stage.three .ix-pane.ego .ix-img { aspect-ratio: 1 / 1; }
+  .ix-stage.three .ix-pane.loc { grid-column: auto; }
+  .ix-help { display: none; }
+  .ix-views button { padding: 4px 9px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) { .button, .seg button, .mom { transition: background-color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<main>
+
+<section class="hero" id="hero">
+  <div class="container">
+    <h1 class="publication-title">CoHAB: Compositional Human-Aware 3D Beliefs in Dynamic Environments</h1>
+    <p class="publication-authors"><span class="au"><a href="https://yifanyin11.github.io">Yifan Yin</a><sup>1</sup></span>, <span class="au">Hongyi Liu<sup>1</sup></span>, <span class="au"><a href="http://www.stat.ucla.edu/~jxie/">Jianwen Xie</a><sup>2</sup></span>, <span class="au"><a href="https://ayushtewari.com/">Ayush Tewari</a><sup>3</sup></span>, <span class="au"><a href="https://www.tshu.io/index.html">Tianmin Shu</a><sup>1</sup></span></p>
+    <p class="publication-affils"><span><sup>1</sup>Johns Hopkins University</span><span><sup>2</sup>Lambda</span><span><sup>3</sup>University of Cambridge</span></p>
+    <p class="publication-question">When sharing an environment with <span class="hl p">humans</span>, how can a robot keep its belief up to date under <span class="hl o">partial object observations</span> and <span class="hl o">out-of-sight object changes</span>?</p>
+    <div class="publication-links">
+      <a class="button" href="#how"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Intro Video</span></a>
+      <a class="button" href="#interactive" id="hero-ix"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.2 5v6.6L8 15 1.8 11.6V5zM1.8 5 8 8.4 14.2 5M8 8.4V15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Interactive Explorer</span></a>
+      <a class="button" href="#qual"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5.6" height="5.6" rx="1.2"/><rect x="8.9" y="1.5" width="5.6" height="5.6" rx="1.2"/><rect x="1.5" y="8.9" width="5.6" height="5.6" rx="1.2"/><rect x="8.9" y="8.9" width="5.6" height="5.6" rx="1.2"/></svg><span>Qualitative Results</span></a>
+    </div>
+    <figure class="teaser">
+      <img src="img/teaser.jpg" width="2269" height="662" alt="A person asks the robot to put back a cup it did not see her put away; the robot must infer which cup, where it might be, and which shelf its completed shape fits.">
+    </figure>
+  </div>
+</section>
+
+<section id="how" class="section" aria-labelledby="how-h">
+  <div class="container">
+    <h2 class="title" id="how-h">CoHAB</h2>
+    <div class="content">
+      <p>We introduce CoHAB, a human-aware structured 3D scene representation that turns a robot's streaming egocentric RGB observations into a compositional belief over the background, the objects and the humans.</p>
+    </div>
+    <div class="video-frame">
+      <video controls preload="metadata" playsinline poster="img/2_how_cohab_works.jpg" src="videos/2_how_cohab_works.mp4">
+        <track kind="subtitles" src="videos/2_how_cohab_works.vtt" srclang="en" label="English">
+      </video>
+    </div>
+    <p class="sound-note">This video is narrated. Please turn the sound on.</p>
+  </div>
+</section>
+
+<section id="interactive" class="section" aria-labelledby="interactive-h">
+  <div class="container">
+    <h2 class="title" id="interactive-h">Explore CoHAB</h2>
+    <div class="content">
+      <p id="ix-summary">Use the interactive viewer to explore CoHAB's streaming scene belief. Pick an object or the person and the view with the <strong>tabs</strong>, jump in time with the <strong>slider</strong>, and press <strong>play</strong> to stream. In 3D, <strong>drag</strong> to look around, fly with <strong>W A S D</strong> or switch to <strong>Top-down</strong>. <strong>Hover</strong> over an object for its details, <strong>click</strong> it to move or turn it, and press <strong>play</strong> to put it back.</p>
+    </div>
+    <div class="explorer" id="ix">
+      <div class="controls">
+        <div class="ctl-row">
+          <div class="ctl"><span class="ctl-label" id="ix-ent-label">Belief over</span>
+            <div class="seg" id="ix-tabs" role="tablist" aria-labelledby="ix-ent-label"></div>
+          </div>
+          <p class="ix-note" id="ix-note" hidden></p>
+        </div>
+        <div class="ctl-row" id="ix-layout-ctl" hidden>
+          <div class="ctl"><span class="ctl-label" id="ix-layout-label">View</span>
+            <div class="seg" id="ix-layout" role="tablist" aria-labelledby="ix-layout-label">
+              <button type="button" role="tab" data-layout="scene" aria-selected="false" tabindex="-1">CoHAB</button>
+              <button type="button" role="tab" data-layout="panels" aria-selected="true">Images</button>
+            </div>
+          </div>
+          <button type="button" class="ix-toggle" id="ix-bgonly" aria-pressed="false" hidden><span class="box" aria-hidden="true"></span>Background only</button>
+          <button type="button" class="ix-toggle" id="ix-path" aria-pressed="false" hidden title="Show the robot camera and its path (current frustum, trail, key frames, field of view)"><span class="box" aria-hidden="true"></span>Camera path</button>
+          <button type="button" class="ix-toggle" id="ix-box" aria-pressed="true" hidden title="Show the box of the selected object or person"><span class="box" aria-hidden="true"></span>Object box</button>
+        </div>
+      </div>
+      <div class="ix-stage" id="ix-panel" role="tabpanel">
+        <figure class="ix-pane ego">
+          <figcaption class="ix-cap"><span class="nm" id="ix-ego-name">Robot's view</span><span class="val" id="ix-ego-t"></span></figcaption>
+          <div class="ix-img" id="ix-ego-frame"><img id="ix-ego" alt="">
+            <canvas id="ix-canvas" tabindex="0" hidden aria-label="CoHAB's 3D belief of the scene, streaming from the robot's camera. Drag to look around, W A S D to fly, Q and E to go down and up. Click a nearby object to move it; Escape lets go."></canvas>
+            <figure class="ix-inset-wrap" id="ix-inset-wrap" hidden><img class="ix-inset" id="ix-inset" alt=""><figcaption>Camera input</figcaption></figure>
+            <div class="ix-nobox" id="ix-nobox" hidden></div>
+            <div class="ix-card" id="ix-card" hidden></div>
+            <div class="ix-rot-h" id="ix-rot-h" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19.8 3.6v4.6h-4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <button type="button" class="ix-undo" id="ix-undo" hidden>Put objects back</button>
+            <div class="ix-views" id="ix-views" hidden>
+              <button type="button" data-view="ego" aria-pressed="true">Ego</button>
+              <button type="button" data-view="top" aria-pressed="false">Top-down</button>
+            </div>
+            <div class="ix-help" id="ix-help" hidden></div>
+            <div class="ix-loading" id="ix-loading" hidden>Loading the 3D belief…</div>
+          </div>
+        </figure>
+        <figure class="ix-pane shape">
+          <figcaption class="ix-cap"><span class="nm" id="ix-shape-name">Shape</span><span class="val" id="ix-seen" title="Share of the completed surface the robot has observed"></span></figcaption>
+          <div class="ix-img" id="ix-shape-frame"><img id="ix-shape" alt="" draggable="false"><button type="button" class="ix-empty" id="ix-shape-empty" hidden></button><span class="ix-key" id="ix-shape-key" hidden><span><i style="background:#a9a7a2"></i>observed</span><span><i style="background:#7e4bb0"></i>imagined</span></span><span class="ix-chip" id="ix-rot" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 0 1 9.6-3.7M13.5 8a5.5 5.5 0 0 1-9.6 3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.6 1.6v3.1H9.5M3.4 14.4v-3.1h3.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>drag to turn</span></div>
+        </figure>
+        <figure class="ix-pane loc">
+          <figcaption class="ix-cap"><span class="nm" id="ix-loc-name">Location</span><span class="val" id="ix-area" title="Area of the smallest floor region holding 90% of the belief"></span></figcaption>
+          <div class="ix-img" id="ix-loc-frame"><img id="ix-loc" alt=""><button type="button" class="ix-empty" id="ix-loc-empty" hidden></button></div>
+        </figure>
+      </div>
+      <div class="ix-time">
+        <button class="ix-play" id="ix-play" type="button" aria-label="Play" aria-pressed="false"><svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg></button>
+        <div class="ix-slider">
+          <input type="range" id="ix-slider" min="0" max="0" step="any" value="0" aria-label="Time">
+          <div class="ix-marks" id="ix-marks" aria-hidden="true"></div>
+          <div class="ix-tip" id="ix-tip" hidden></div>
+        </div>
+        <div class="ix-readout"><span class="t" id="ix-time">0.0 s</span><span class="tot" id="ix-total"></span></div>
+      </div>
+      <div class="ix-moments"><span class="ctl-label">Key moments</span><div class="list" id="ix-moments"></div></div>
+      <p class="ix-last" id="ix-last" aria-live="polite"></p>
+      <noscript><div class="noscript-note">The interactive results need JavaScript.</div></noscript>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="section" aria-labelledby="compare-h">
+  <div class="container">
+    <h2 class="title" id="compare-h">Comparing models</h2>
+    <div class="content">
+      <p>Use the tabs to pick a case and a model: the first video shows how the model builds its scene representation as the robot streams, the second how it tries to solve the task with it.</p>
+    </div>
+    <div class="cmp2">
+      <div class="bench-tabs" role="tablist" aria-label="Case"><div class="grp c" role="presentation"><div class="row" role="presentation" id="cmp-case-row"></div></div></div>
+      <div class="panel" id="cmp-panel" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="bench" class="section" aria-labelledby="bench-h">
+  <div class="container">
+    <h2 class="title" id="bench-h">DynaHOME Benchmark</h2>
+    <div class="content">
+      <p>Use the tabs to see one example of each task, from the four belief diagnostics (D1 to D4) to the two embodied tasks (E1, E2).</p>
+    </div>
+    <div class="bench-ex">
+      <div class="bench-tabs" id="bench-tabs" role="tablist" aria-label="Task type">
+        <div class="grp d" role="presentation"><span class="grp-name" aria-hidden="true">Belief diagnostics</span><div class="row" role="presentation">
+          <button type="button" role="tab" class="d" id="bt-D1" aria-controls="bp-D1" aria-selected="true"><b>D1</b>Completion and fit</button>
+          <button type="button" role="tab" class="d" id="bt-D2" aria-controls="bp-D2" aria-selected="false" tabindex="-1"><b>D2</b>Identity through moves</button>
+          <button type="button" role="tab" class="d" id="bt-D3" aria-controls="bp-D3" aria-selected="false" tabindex="-1"><b>D3</b>Person out of view</button>
+          <button type="button" role="tab" class="d" id="bt-D4" aria-controls="bp-D4" aria-selected="false" tabindex="-1"><b>D4</b>Changes by people</button>
+        </div></div>
+        <div class="grp e" role="presentation"><span class="grp-name" aria-hidden="true">Embodied tasks</span><div class="row" role="presentation">
+          <button type="button" role="tab" class="e" id="bt-E1" aria-controls="bp-E1" aria-selected="false" tabindex="-1"><b>E1</b>Put it back</button>
+          <button type="button" role="tab" class="e" id="bt-E2" aria-controls="bp-E2" aria-selected="false" tabindex="-1"><b>E2</b>Bring it to me</button>
+        </div></div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-D1" aria-labelledby="bt-D1">
+        <div class="bench-img"><a href="img/bench/task_D1.jpg"><img src="img/bench/task_D1.jpg" width="999" height="1002" loading="lazy" alt="D1 example: two of the robot's past frames (22.8 s and 38.6 s), query image 1 (the nightstand) and query image 2 (the space)."></a></div>
+        <div class="bench-text">
+          <p class="suite d">Belief diagnostic</p>
+          <h3 class="bench-name"><span class="tid d">D1</span><span>Completion and fit</span></h3>
+          <p class="qa"><b class="d">Q</b> Show me a 360° view of nightstand 1. Would it fit in space 2?</p>
+          <p class="qa"><b class="d">GT</b> No. It is 6 cm too big, and the side that decides this was never seen.</p>
+        </div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-D2" aria-labelledby="bt-D2" hidden>
+        <div class="bench-img"><a href="img/bench/task_D2.jpg"><img src="img/bench/task_D2.jpg" width="1003" height="1002" loading="lazy" alt="D2 example: past frames at 8.4 s, 61.5 s and 73.2 s, and query image 1 (stool 1)."></a></div>
+        <div class="bench-text">
+          <p class="suite d">Belief diagnostic</p>
+          <h3 class="bench-name"><span class="tid d">D2</span><span>Identity through moves</span></h3>
+          <p class="qa"><b class="d">Q</b> Is the last stool you saw stool 1? Where is stool 1 now?</p>
+          <p class="qa"><b class="d">GT</b> Yes. Someone moved it 6.6 m out of view, and its old place is empty.</p>
+        </div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-D3" aria-labelledby="bt-D3" hidden>
+        <div class="bench-img"><a href="img/bench/task_D3.jpg"><img src="img/bench/task_D3.jpg" width="1002" height="1002" loading="lazy" alt="D3 example: past frames at 2.4 s, 14.0 s and 28.4 s, and the floor map with her out-of-view path and true position."></a></div>
+        <div class="bench-text">
+          <p class="suite d">Belief diagnostic</p>
+          <h3 class="bench-name"><span class="tid d">D3</span><span>Person out of view</span></h3>
+          <p class="qa"><b class="d">Q</b> Where is she now, 11.8 s after you last saw her? Answer with a floor map.</p>
+          <p class="qa"><b class="d">GT</b> <span class="sym ppl">★</span> 6.7 m from where she was last seen <span class="sym ppl">●</span>.</p>
+        </div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-D4" aria-labelledby="bt-D4" hidden>
+        <div class="bench-img"><a href="img/bench/task_D4.jpg"><img src="img/bench/task_D4.jpg" width="1002" height="1002" loading="lazy" alt="D4 example: query image 1 (chair 1), past frames at 56.6 s and 60.9 s, and the floor map with the chair's out-of-view path and true position."></a></div>
+        <div class="bench-text">
+          <p class="suite d">Belief diagnostic</p>
+          <h3 class="bench-name"><span class="tid d">D4</span><span>Changes by people</span></h3>
+          <p class="qa"><b class="d">Q</b> Chair 1 is no longer in its place. Where is it now? Answer with a floor map.</p>
+          <p class="qa"><b class="d">GT</b> <span class="sym obj">★</span> The man <span class="sym ppl">●</span> carried it 4.9 m, out of view.</p>
+        </div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-E1" aria-labelledby="bt-E1" hidden>
+        <div class="bench-img"><a href="img/bench/task_E1.jpg"><img src="img/bench/task_E1.jpg" width="1002" height="1002" loading="lazy" alt="E1 example: query image 1 (the chair), past frames at 2.5 s and 27.6 s (passage A), and the map with the routes through passages A and B to the chair's place."></a></div>
+        <div class="bench-text">
+          <p class="suite e">Embodied task</p>
+          <h3 class="bench-name"><span class="tid e">E1</span><span>Put it back</span></h3>
+          <p class="qa"><b class="e">Ask</b> <i>“… Please put it back where it was. … Two ways lead there: passage A or passage B.”</i></p>
+          <p class="qa"><b class="e">Success</b> Within 0.5 m, 30° of its place <span class="sym obj">☆</span>. Only B fits.</p>
+        </div>
+      </div>
+      <div class="bench-panel" role="tabpanel" id="bp-E2" aria-labelledby="bt-E2" hidden>
+        <div class="bench-img"><a href="img/bench/task_E2.jpg"><img src="img/bench/task_E2.jpg" width="1000" height="1002" loading="lazy" alt="E2 example: query image 1 (the stool), past frames at 59.9 s and 68.9 s, and the map with his path and the stool's true position."></a></div>
+        <div class="bench-text">
+          <p class="suite e">Embodied task</p>
+          <h3 class="bench-name"><span class="tid e">E2</span><span>Bring it to me</span></h3>
+          <p class="qa"><b class="e">Ask</b> <i>“… I can’t reach the top shelf. Could you bring me the stool in this picture?”</i></p>
+          <p class="qa"><b class="e">Success</b> The right stool, handed to him within 1.5 m while he is in view.</p>
+        </div>
+      </div>
+      <p class="bench-cap">Illustration of task types. Each example shows the robot's past observations and states the question or instruction (numbered images are image queries). Stars on the map show ground-truth locations and dashed lines show out-of-view trajectories.</p>
+    </div>
+  </div>
+</section>
+
+<section id="qual" class="section" aria-labelledby="qual-h">
+  <div class="container">
+    <h2 class="title" id="qual-h">Qualitative Results</h2>
+    <div class="content">
+      <p>Silent clips of the qualitative results in the supplementary PDF.</p>
+    </div>
+
+    <div class="subsection" id="qual-objects" aria-labelledby="qual-objects-h">
+      <h3 class="subtitle" id="qual-objects-h">Object completion over time</h3>
+      <div class="content">
+        <p>CoHAB's completed object at each belief update, ending beside the true object.</p>
+      </div>
+      <div class="clip-grid cols-3">
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_1.jpg" src="videos/qual/obj_1.mp4" aria-label="Floor planter"></video><figcaption>Floor planter</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_2.jpg" src="videos/qual/obj_2.mp4" aria-label="Wooden armchair"></video><figcaption>Wooden armchair</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_3.jpg" src="videos/qual/obj_3.mp4" aria-label="Leather armchair"></video><figcaption>Leather armchair</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_4.jpg" src="videos/qual/obj_4.mp4" aria-label="Two-seat bench"></video><figcaption>Two-seat bench</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_5.jpg" src="videos/qual/obj_5.mp4" aria-label="Bath bench"></video><figcaption>Bath bench</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/obj_6.jpg" src="videos/qual/obj_6.mp4" aria-label="Round stool"></video><figcaption>Round stool</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="subsection" id="qual-humans" aria-labelledby="qual-humans-h">
+      <h3 class="subtitle" id="qual-humans-h">Human completion over time</h3>
+      <div class="content">
+        <p>CoHAB's fused avatar at four moments, ending beside the true avatar.</p>
+      </div>
+      <div class="clip-grid cols-4">
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_1.jpg" src="videos/qual/hum_1.mp4" aria-label="Person 1"></video><figcaption>Person 1</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_2.jpg" src="videos/qual/hum_2.mp4" aria-label="Person 2"></video><figcaption>Person 2</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_3.jpg" src="videos/qual/hum_3.mp4" aria-label="Person 3"></video><figcaption>Person 3</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_4.jpg" src="videos/qual/hum_4.mp4" aria-label="Person 4"></video><figcaption>Person 4</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_5.jpg" src="videos/qual/hum_5.mp4" aria-label="Person 5"></video><figcaption>Person 5</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_6.jpg" src="videos/qual/hum_6.mp4" aria-label="Person 6"></video><figcaption>Person 6</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_7.jpg" src="videos/qual/hum_7.mp4" aria-label="Person 7"></video><figcaption>Person 7</figcaption></figure>
+        <figure class="clip"><video class="loop" muted loop playsinline preload="metadata" poster="img/qual/hum_8.jpg" src="videos/qual/hum_8.mp4" aria-label="Person 8"></video><figcaption>Person 8</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="subsection" id="qual-tasks" aria-labelledby="qual-tasks-h">
+      <h3 class="subtitle" id="qual-tasks-h">Model rollouts</h3>
+      <div class="content">
+        <p>Use the tabs to switch between tasks; each shows two test episodes.</p>
+      </div>
+      <div class="task-ex">
+        <div class="bench-tabs" id="qual-task-tabs" role="tablist" aria-label="Task">
+          <div class="grp d" role="presentation"><span class="grp-name" aria-hidden="true">Belief diagnostics</span><div class="row" role="presentation">
+            <button type="button" role="tab" class="d" id="qt-D1" aria-controls="qp-D1" aria-selected="true"><b>D1</b>Completion and fit</button>
+            <button type="button" role="tab" class="d" id="qt-D2" aria-controls="qp-D2" aria-selected="false" tabindex="-1"><b>D2</b>Identity through moves</button>
+            <button type="button" role="tab" class="d" id="qt-D3" aria-controls="qp-D3" aria-selected="false" tabindex="-1"><b>D3</b>Person out of view</button>
+            <button type="button" role="tab" class="d" id="qt-D4" aria-controls="qp-D4" aria-selected="false" tabindex="-1"><b>D4</b>Objects moved by people</button>
+          </div></div>
+          <div class="grp e" role="presentation"><span class="grp-name" aria-hidden="true">Embodied tasks</span><div class="row" role="presentation">
+            <button type="button" role="tab" class="e" id="qt-E1" aria-controls="qp-E1" aria-selected="false" tabindex="-1"><b>E1</b>Put it back</button>
+            <button type="button" role="tab" class="e" id="qt-E2" aria-controls="qp-E2" aria-selected="false" tabindex="-1"><b>E2</b>Bring it to me</button>
+          </div></div>
+        </div>
+        <div class="task-panel" role="tabpanel" id="qp-D1" aria-labelledby="qt-D1"><video controls muted preload="metadata" playsinline poster="img/qual/task_D1.jpg" src="videos/qual/task_D1.mp4" aria-label="D1, completion and fit, two examples"></video></div>
+        <div class="task-panel" role="tabpanel" id="qp-D2" aria-labelledby="qt-D2" hidden><video controls muted preload="none" playsinline poster="img/qual/task_D2.jpg" src="videos/qual/task_D2.mp4" aria-label="D2, identity through moves, two examples"></video></div>
+        <div class="task-panel" role="tabpanel" id="qp-D3" aria-labelledby="qt-D3" hidden><video controls muted preload="none" playsinline poster="img/qual/task_D3.jpg" src="videos/qual/task_D3.mp4" aria-label="D3, person out of view, two examples"></video></div>
+        <div class="task-panel" role="tabpanel" id="qp-D4" aria-labelledby="qt-D4" hidden><video controls muted preload="none" playsinline poster="img/qual/task_D4.jpg" src="videos/qual/task_D4.mp4" aria-label="D4, objects moved by people, two examples"></video></div>
+        <div class="task-panel" role="tabpanel" id="qp-E1" aria-labelledby="qt-E1" hidden><video controls muted preload="none" playsinline poster="img/qual/task_E1.jpg" src="videos/qual/task_E1.mp4" aria-label="E1, put it back, two examples"></video></div>
+        <div class="task-panel" role="tabpanel" id="qp-E2" aria-labelledby="qt-E2" hidden><video controls muted preload="none" playsinline poster="img/qual/task_E2.jpg" src="videos/qual/task_E2.mp4" aria-label="E2, bring it to me, two examples"></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model" class="section" aria-labelledby="model-h">
+  <div class="container">
+    <h2 class="title" id="model-h">Model Dataflow</h2>
+    <div class="content">
+      <p>How each posed frame flows through the modules of CoHAB, with their intermediate outputs.</p>
+    </div>
+    <div class="video-frame">
+      <video controls preload="metadata" playsinline poster="img/3_model.jpg" src="videos/3_model.mp4">
+        <track kind="subtitles" src="videos/3_model.vtt" srclang="en" label="English">
+      </video>
+    </div>
+    <p class="sound-note">This video is narrated. Please turn the sound on.</p>
+  </div>
+</section>
+
+
+</main>
+
+<script src="assets/ix/manifest.js"></script>
+<script src="assets/splat_viewer.js"></script>
+<script src="assets/cmp/data.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var M = window.IX_MANIFEST, hasIx = !!(M && M.steps && M.steps.length);
+
+  // no interactive data in this copy: drop the section and its button
+  if (!hasIx) {
+    var sec = document.getElementById('interactive'), hb = document.getElementById('hero-ix');
+    if (sec) sec.hidden = true; if (hb) hb.hidden = true;
+  }
+
+  // silent clips: play only while visible; with reduced motion, give them controls instead
+  var loops = document.querySelectorAll('video.loop');
+  if (reduce) { loops.forEach(function (v) { v.controls = true; }); }
+  else if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }, { threshold: 0.35 });
+    loops.forEach(function (v) { io.observe(v); });
+  } else { loops.forEach(function (v) { v.autoplay = true; v.play(); }); }
+
+  // tab lists: arrows, Home and End move between tabs
+  function tabKeys(list, onPick) {
+    list.addEventListener('keydown', function (ev) {
+      var bs = Array.prototype.slice.call(list.querySelectorAll('[role=tab]')), j = bs.indexOf(document.activeElement), n = -1;
+      if (j < 0) return;
+      if (ev.key === 'ArrowRight') n = (j + 1) % bs.length; else if (ev.key === 'ArrowLeft') n = (j + bs.length - 1) % bs.length;
+      else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = bs.length - 1; else return;
+      ev.preventDefault(); bs[n].focus(); onPick(bs[n]);
+    });
+  }
+  function markTabs(list, on) {
+    list.querySelectorAll('[role=tab]').forEach(function (b) { var s = b === on; b.setAttribute('aria-selected', s ? 'true' : 'false'); b.tabIndex = s ? 0 : -1; });
+  }
+
+  // task tabs (benchmark examples, qualitative task videos): one panel at a time; a hidden panel's video pauses
+  ['bench-tabs', 'qual-task-tabs'].forEach(function (id) {
+    var list = document.getElementById(id); if (!list) return;
+    var pick = function (b) {
+      markTabs(list, b);
+      list.querySelectorAll('[role=tab]').forEach(function (x) {
+        var p = document.getElementById(x.getAttribute('aria-controls')), on = x === b; if (!p) return;
+        p.hidden = !on;
+        p.querySelectorAll('video').forEach(function (v) { if (!on) v.pause(); else if (v.preload === 'none') v.preload = 'metadata'; });
+      });
+    };
+    list.querySelectorAll('[role=tab]').forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+    tabKeys(list, pick);
+  });
+
+  // comparing models: case tabs; one model selector shared by the two videos. The four models share one timeline per
+  // subsection, so a model switch swaps the source in place and keeps the time and play state. The task (question + images)
+  // is page text, the same for every model; the solving beats are clickable steps under the video.
+  (function () {
+    var C = (window.CMP2 || []).filter(function (c) { return c.ready; }), row = document.getElementById('cmp-case-row'), panel = document.getElementById('cmp-panel'), model = 'cohab';
+    if (!row || !panel || !C.length) { var sec = document.getElementById('compare'); if (sec) sec.hidden = true; return; }
+    function el(t, a, x) { var e = document.createElement(t); for (var k in (a || {})) e.setAttribute(k, a[k]); if (x != null) e.textContent = x; return e; }
+    function keys(list, pick) {
+      list.addEventListener('keydown', function (ev) {
+        var bs = Array.prototype.slice.call(list.querySelectorAll('[role=tab]')), j = bs.indexOf(document.activeElement), n = -1;
+        if (j < 0) return;
+        if (ev.key === 'ArrowRight') n = (j + 1) % bs.length; else if (ev.key === 'ArrowLeft') n = (j + bs.length - 1) % bs.length;
+        else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = bs.length - 1; else return;
+        ev.preventDefault(); bs[n].focus(); pick(bs[n]);
+      });
+    }
+    function mark(list, on) { list.querySelectorAll('[role=tab]').forEach(function (b) { var s = b === on; b.setAttribute('aria-selected', s ? 'true' : 'false'); b.tabIndex = s ? 0 : -1; }); }
+    function fmt(t) { var s = Math.round(t); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+    function load(v, s, keep) {                                              // point a video at the selected model's file
+      var t = keep ? v.currentTime : 0, play = keep && !v.paused && !v.ended;
+      v.pause();
+      var po = (s.posters || {})[model]; if (t > 0 || !po) v.removeAttribute('poster'); else v.poster = po;
+      if (s.alt && s.alt[model]) v.setAttribute('aria-label', s.alt[model]); else v.removeAttribute('aria-label');
+      v.preload = keep ? 'auto' : 'metadata';
+      v.src = s.videos[model];
+      if (t > 0) {                                                          // the same moment on the shared timeline
+        var seek = function () { v.removeEventListener('loadedmetadata', seek); v.currentTime = Math.min(t, Math.max(0, (v.duration || t) - 0.05)); if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } };
+        v.addEventListener('loadedmetadata', seek);
+      }
+    }
+    function render(c) {
+      panel.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      panel.textContent = '';
+      var vids = [];
+      var ms = el('div', { class: 'models', role: 'tablist', 'aria-label': 'Model' }); ms.appendChild(el('span', { class: 'lbl' }, 'Model'));
+      c.models.forEach(function (m) {
+        var b = el('button', { type: 'button', role: 'tab', 'aria-selected': m === model ? 'true' : 'false', tabindex: m === model ? '0' : '-1', class: m === 'cohab' ? 'ours' : '' }, c.model_names[m]);
+        b.addEventListener('click', function () { if (model === m) return; model = m; mark(ms, b); vids.forEach(function (x) { load(x.v, x.s, true); }); });
+        ms.appendChild(b);
+      });
+      keys(ms, function (b) { b.click(); });
+      panel.appendChild(ms);
+      c.subsections.forEach(function (s) {
+        var d = el('div', { class: 'sub' }); d.appendChild(el('h3', {}, s.title));
+        if (s.id === 'solve' && c.task) {                                    // the task: page text, the same for every model
+          var tk = el('div', { class: 'task' }), tx = el('div', { class: 'tq' });
+          tx.appendChild(el('span', { class: 'when' }, c.task.asked_at_s != null ? 'Asked at ' + fmt(c.task.asked_at_s) + ' in the video above' : 'The task'));
+          tx.appendChild(el('p', { class: 'question' }, c.task.question)); tk.appendChild(tx);
+          if ((c.task.images || []).length) {
+            var ims = el('div', { class: 'timgs' });
+            c.task.images.forEach(function (im) { var f = el('figure'); f.appendChild(el('img', { src: im.src, alt: im.caption || '', loading: 'lazy' })); if (im.caption) f.appendChild(el('figcaption', {}, im.caption)); ims.appendChild(f); });
+            tk.appendChild(ims);
+          }
+          d.appendChild(tk);
+        }
+        var v = el('video', { controls: '', muted: '', playsinline: '' }); v.muted = true; load(v, s, false); vids.push({ v: v, s: s });
+        d.appendChild(v);
+        var beats = s.beats || (s.id === 'solve' ? c.beats : null);
+        if (beats && beats.length) {                                          // the shared beat schedule: same steps, same times, every model
+          var ol = el('ol', { class: 'beats', 'aria-label': 'Steps' }), bs = [], last = -2;
+          beats.forEach(function (bt, i) {
+            var li = el('li'), b = el('button', { type: 'button' }); b.appendChild(el('span', { class: 'n' }, String(i + 1))); b.appendChild(document.createTextNode(bt.label));
+            b.addEventListener('click', function () { v.currentTime = bt.t0 + 0.01; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+            li.appendChild(b); ol.appendChild(li); bs.push(b);
+          });
+          var upd = function () { var t = v.currentTime, k = -1; if (t > 0.05 || !v.paused) beats.forEach(function (bt, i) { if (t >= bt.t0 - 1e-3) k = i; }); if (k !== last) { last = k; bs.forEach(function (b, i) { b.classList.toggle('on', i === k); if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); } };
+          v.addEventListener('timeupdate', upd); v.addEventListener('seeked', upd); v.addEventListener('play', upd); upd(); d.appendChild(ol);
+        }
+        panel.appendChild(d);
+      });
+    }
+    C.forEach(function (c) {
+      var b = el('button', { type: 'button', role: 'tab', class: 'c', 'aria-selected': 'false', tabindex: '-1' }); b.appendChild(el('b', {}, c.label || c.case)); b.appendChild(document.createTextNode(c.title));
+      b.addEventListener('click', function () { mark(row, b); render(c); });
+      row.appendChild(b);
+    });
+    keys(row, function (b) { b.click(); });
+    row.querySelector('[role=tab]').click();
+  })();
+
+  // interactive explorer (manifest: assets/ix/manifest.js)
+  if (!hasIx) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var base = 'assets/ix/', steps = M.steps, ents = M.entities, N = steps.length, cur = -1, pos = 0, ent = ents[0].key;
+  var tabs = $('ix-tabs'), panel = $('ix-panel'), slider = $('ix-slider'), marks = $('ix-marks'), moments = $('ix-moments'), lastEl = $('ix-last');
+  var ego = $('ix-ego'), egoT = $('ix-ego-t'), shape = $('ix-shape'), loc = $('ix-loc'), shapeEmpty = $('ix-shape-empty'), locEmpty = $('ix-loc-empty');
+  var seenEl = $('ix-seen'), areaEl = $('ix-area'), shapeName = $('ix-shape-name'), locName = $('ix-loc-name'), note = $('ix-note');
+  var shapeKey = $('ix-shape-key'), shapeFrame = $('ix-shape-frame'), rotChip = $('ix-rot'), rotUsed = false, play = $('ix-play'), timeEl = $('ix-time');
+  var tMax = steps[N - 1].t;
+  function fmt(t) { if (tMax < 120) return t.toFixed(1) + ' s'; var m = Math.floor(t / 60), s = Math.round(t - 60 * m); if (s === 60) { m++; s = 0; } return m + ':' + (s < 10 ? '0' : '') + s; }
+  $('ix-total').textContent = '/ ' + fmt(tMax);
+  function entity(k) { for (var i = 0; i < ents.length; i++) if (ents[i].key === k) return ents[i]; return ents[0]; }
+  function noun(e) { return e.kind === 'human' ? 'avatar' : 'shape'; }
+  function frac(i) { return i / Math.max(1, N - 1); }
+  function at(f) { return 'calc(9px + (100% - 18px) * ' + f.toFixed(4) + ')'; }
+  function timeAt(p) { var i = Math.max(0, Math.min(N - 1, Math.floor(p))); return i >= N - 1 ? steps[N - 1].t : steps[i].t + (p - i) * (steps[i + 1].t - steps[i].t); }
+  function first(k, comp) {
+    for (var i = 0; i < N; i++) { var c = steps[i][comp]; if (c && c[k]) return i; }
+    return -1;
+  }
+  // which entity an event belongs to: the manifest's "ent", else guessed from the label (v1 manifests)
+  function evEnt(s) {
+    if (s.ent !== undefined) return s.ent;
+    var l = (s.label || '').toLowerCase();
+    if (l === 'end') return null;
+    if (l.indexOf('person') >= 0) { for (var j = 0; j < ents.length; j++) if (ents[j].kind === 'human') return ents[j].key; }
+    for (var k = 0; k < ents.length; k++) if (l.indexOf(ents[k].name.toLowerCase().replace(/^moved /, '')) >= 0) return ents[k].key;
+    return 'stool' === ents.reduce(function (a, e) { return a || (e.key === 'stool' ? 'stool' : null); }, null) && /stool|old place/.test(l) ? 'stool' : null;
+  }
+  var human = null; ents.forEach(function (e) { if (e.kind === 'human' && !human) human = e.key; });
+  var moved = null; ents.forEach(function (e) { if (!moved && (e.moved || /^moved /i.test(e.name))) moved = e.key; });
+
+  // tabs
+  ents.forEach(function (e, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'ix-tab-' + e.key; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'ix-panel');
+    b.className = 'kind-' + e.kind; b.textContent = e.name; b.dataset.key = e.key;
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false'); b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', function () { select(e.key); });
+    tabs.appendChild(b);
+  });
+  tabKeys(tabs, function (b) { select(b.dataset.key); });
+  slider.max = String(N - 1); slider.step = 'any';
+
+  // track: the person's in-view spans (orange, always) and the selected entity's other events (dots)
+  var spans = [], open = -1;
+  steps.forEach(function (s, i) {
+    var l = (s.label || '').toLowerCase(); if (!l || evEnt(s) !== human) return;
+    if (/person (in view|seen)/.test(l)) { if (open < 0) open = i; }
+    else if (/person (out of view|leaves view)/.test(l)) { if (open >= 0) { spans.push([open, i]); open = -1; } }
+  });
+  if (open >= 0) spans.push([open, N - 1]);
+  spans.forEach(function (sp) {
+    var e = document.createElement('i'); e.className = 'iv'; e.style.left = at(frac(sp[0])); e.dataset.i = sp[0];
+    e.dataset.tip = 'Person in view: ' + fmt(steps[sp[0]].t) + ' to ' + fmt(steps[sp[1]].t);
+    e.style.width = 'max(5px, calc((100% - 18px) * ' + (frac(sp[1]) - frac(sp[0])).toFixed(4) + '))'; marks.appendChild(e);
+  });
+  var dots = [];
+  steps.forEach(function (s, i) {
+    if (!s.label || evEnt(s) === human || s.label.toLowerCase() === 'end') return;
+    var e = document.createElement('i'); e.className = 'ev'; e.style.left = at(frac(i)); e.dataset.ent = evEnt(s) || ''; e.dataset.i = i;
+    e.dataset.tip = s.label.charAt(0).toUpperCase() + s.label.slice(1) + ' · ' + fmt(s.t); marks.appendChild(e); dots.push(e);
+  });
+
+  // marks: a note on hover (what the segment or dot is, and when); a click jumps there
+  var tip = $('ix-tip');
+  function showTip(m) {
+    if (!tip || !m || !m.dataset.tip) return;
+    tip.textContent = m.dataset.tip; tip.hidden = false;
+    var box = marks.getBoundingClientRect(), r = m.getBoundingClientRect(), w = tip.offsetWidth;
+    var x = (m.className === 'iv' ? r.left + Math.min(r.width, 40) / 2 : r.left + r.width / 2) - box.left;
+    tip.style.left = Math.max(0, Math.min(box.width - w, x - w / 2)) + 'px';
+  }
+  marks.addEventListener('pointerover', function (ev) { if (ev.target !== marks) showTip(ev.target); });
+  marks.addEventListener('pointerout', function (ev) { if (ev.target !== marks && tip) tip.hidden = true; });
+  marks.addEventListener('click', function (ev) { var m = ev.target; if (m === marks || m.dataset.i == null) return; touched(); stop(); go(+m.dataset.i); showTip(m); });
+
+  // key moments: the selected entity's events, the person's sightings and the end
+  function buildMoments() {
+    moments.textContent = '';
+    steps.forEach(function (s, i) {
+      if (!s.label) return;
+      var k = evEnt(s), l = s.label, lo = l.toLowerCase();
+      if (/out of view|leaves view/.test(lo)) return;
+      if (!(k === ent || k === null || (k === human && ent === human))) return;
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.i = i;
+      b.className = 'mom ' + (k === human ? 'k-human' : (k === null ? 'k-end' : 'k-object'));
+      var dot = document.createElement('i'), tm = document.createElement('b'); tm.textContent = fmt(s.t);
+      b.appendChild(dot); b.appendChild(tm); b.appendChild(document.createTextNode(' ' + l));
+      b.addEventListener('click', function () { touched(); stop(); go(i); });
+      moments.appendChild(b);
+    });
+  }
+  // the latest event at or before the current step, for the selected entity (or global)
+  function lastEvent() {
+    for (var i = cur; i >= 0; i--) { var s = steps[i], k = evEnt(s); if (s.label && (k === ent || k === null)) return i; }
+    return -1;
+  }
+
+  // drag-to-turn: "az" + "sprite" (a horizontal strip of tiles), or "az" with "{az}" paths (one file per azimuth)
+  var azIdx = {};
+  ents.forEach(function (e) { if (e.az && e.az.length) azIdx[e.key] = e.az0 || 0; });
+  function pad3(v) { v = String(v); while (v.length < 3) v = '0' + v; return v; }
+  function shapeSrc(s, k, ai) {
+    var p = s.shape && s.shape[k], e = entity(k);
+    if (!p || !(e.az && e.az.length) || e.sprite) return p;
+    return p.replace('{az}', pad3(e.az[ai == null ? azIdx[k] : ai]));
+  }
+  var cache = {};
+  function preload(src) { if (src && !cache[src]) { var im = new Image(); im.src = base + src; cache[src] = im; } }
+  function preloadEntity(k) { steps.forEach(function (s) { preload(shapeSrc(s, k)); preload(s.loc && s.loc[k]); }); }
+  function preloadTurntable(k, s) { var e = entity(k); if (e.az && !e.sprite) e.az.forEach(function (_, ai) { preload(shapeSrc(s, k, ai)); }); }
+  function placeSprite(e) {
+    if (e.sprite) { shape.classList.add('sprite'); shape.style.width = (100 * e.sprite) + '%'; shape.style.transform = 'translateX(' + (-100 * azIdx[e.key] / e.sprite).toFixed(4) + '%)'; }
+    else { shape.classList.remove('sprite'); shape.style.width = ''; shape.style.transform = ''; }
+  }
+  steps.forEach(function (s) { preload(s.ego); });
+  function setImg(img, empty, src, alt, comp) {
+    if (src) { img.src = base + src; img.alt = alt; img.hidden = false; empty.hidden = true; return; }
+    img.removeAttribute('src'); img.alt = ''; img.hidden = true; empty.hidden = false;
+    var f = first(ent, comp);
+    if (f > cur) { empty.disabled = false; empty.dataset.jump = f; empty.innerHTML = 'Not seen yet<span class="go">Jump to its first sighting at ' + fmt(steps[f].t) + '</span>'; }
+    else { empty.disabled = true; delete empty.dataset.jump; empty.textContent = comp === 'loc' && f >= 0 ? 'No map at this step' : 'Not seen yet'; }
+  }
+  [shapeEmpty, locEmpty].forEach(function (b) { b.addEventListener('click', function () { if (b.dataset.jump) { touched(); stop(); go(+b.dataset.jump); } }); });
+  function rotAria() {
+    var e = entity(ent); if (!(e.az && e.az.length)) return;
+    shapeFrame.setAttribute('aria-valuenow', String(e.az[azIdx[ent]])); shapeFrame.setAttribute('aria-valuetext', e.az[azIdx[ent]] + ' degrees');
+  }
+  // the current robot frame inside the 3D view's camera frustum (data-URI images from thumbs.js; decoded once per step, then cached)
+  var thumbImg = {};
+  function setThumb(i) {
+    if (typeof viewer === 'undefined' || !viewer || !window.IX_THUMBS || !window.IX_THUMBS[i]) return;
+    var im = thumbImg[i];
+    if (!im) { im = thumbImg[i] = new Image(); im.onload = function () { if (cur === i && viewer) viewer.setFrameImage(im); }; im.src = window.IX_THUMBS[i]; }
+    else if (im.complete) viewer.setFrameImage(im);
+  }
+  // the panels for step `cur` (images, shape, location, captions, events)
+  function paint() {
+    var s = steps[cur], e = entity(ent), when = fmt(s.t);
+    ego.src = base + s.ego; ego.alt = "The robot's view at " + when;
+    if (layout === 'scene') { inset.src = base + s.ego; inset.alt = "The robot's view at " + when; setThumb(cur); }
+    var src = shapeSrc(s, ent);
+    setImg(shape, shapeEmpty, src, e.name + ': ' + noun(e) + ' at ' + when, 'shape'); placeSprite(e);
+    if (shapeKey) shapeKey.hidden = !src;
+    setImg(loc, locEmpty, s.loc && s.loc[ent], e.name + ': location belief at ' + when, 'loc');
+    var sv = s.seen && s.seen[ent]; seenEl.textContent = (sv != null && src) ? Math.round(sv * 100) + '% observed' : '';
+    var ar = s.area && s.area[ent]; areaEl.textContent = (ar != null && s.loc && s.loc[ent]) ? '90% region ' + (ar < 10 ? ar.toFixed(2) : ar.toFixed(1)) + ' m²' : '';
+    shapeName.innerHTML = '<span class="long"></span><span class="short"></span>';
+    shapeName.firstChild.textContent = e.name + ' · ' + noun(e); shapeName.lastChild.textContent = e.kind === 'human' ? 'Avatar' : 'Shape';
+    locName.innerHTML = '<span class="long"></span><span class="short">Location</span>';
+    locName.firstChild.textContent = e.name + ' · location';
+    var rot = !!(e.az && e.az.length && src);
+    rotChip.hidden = !rot || rotUsed; shapeFrame.classList.toggle('rotatable', rot);
+    if (rot) {
+      shapeFrame.tabIndex = 0; shapeFrame.setAttribute('role', 'slider'); shapeFrame.setAttribute('aria-label', 'Turn the ' + noun(e));
+      shapeFrame.setAttribute('aria-valuemin', String(e.az[0])); shapeFrame.setAttribute('aria-valuemax', String(e.az[e.az.length - 1])); rotAria();
+    } else { ['tabindex', 'role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext'].forEach(function (a) { shapeFrame.removeAttribute(a); }); }
+    var li = lastEvent();
+    if (li >= 0) { lastEl.innerHTML = '<b></b> <span></span>'; lastEl.firstChild.textContent = steps[li].label.charAt(0).toUpperCase() + steps[li].label.slice(1); lastEl.lastChild.textContent = li === cur ? 'now' : 'at ' + fmt(steps[li].t); lastEl.classList.toggle('now', li === cur); }
+    else lastEl.textContent = '';
+    moments.querySelectorAll('.mom').forEach(function (b) { b.classList.toggle('on', +b.dataset.i === cur); });
+  }
+  // time: a continuous step position (step i at p = i); the panels change at whole steps, the 3D belief streams in between
+  function go(p, force) {
+    pos = Math.max(0, Math.min(N - 1, p)); var i = Math.floor(pos + 1e-6), t = timeAt(pos), when = fmt(t);
+    slider.value = String(pos); slider.style.setProperty('--p', (100 * frac(pos)).toFixed(2) + '%');
+    slider.setAttribute('aria-valuetext', when + (pos - i < 1e-6 && steps[i].label ? ', ' + steps[i].label : ''));
+    timeEl.textContent = when; egoT.textContent = when;
+    if (i !== cur || force) { cur = i; paint(); }
+    if (viewer && layout === 'scene') viewer.setTime(pos, playing);
+  }
+  function select(k) {
+    ent = k; var e = entity(k); preloadEntity(k);
+    var tb = $('ix-tab-' + k); markTabs(tabs, tb); panel.setAttribute('aria-labelledby', tb.id);
+    note.hidden = !e.note; note.textContent = e.note || '';
+    document.querySelectorAll('#ix-foot [data-legend]').forEach(function (el) {
+      var w = el.dataset.legend; el.hidden = !((w === 'human' && e.kind === 'human') || (w === 'moved' && k === moved));
+    });
+    dots.forEach(function (d) { d.hidden = d.dataset.ent !== k; });   // only the selected object's events
+    if (tip) tip.hidden = true;
+    buildMoments(); go(pos, true); highlightEnt();
+  }
+  // 3D scene layout (when this copy has the model's scene belief, M.scene): the splat viewer replaces the robot's view,
+  // which moves to an inset; it streams from the robot's camera like the demo video, and the scene file is loaded only
+  // when the section comes near the screen
+  var layoutCtl = $('ix-layout-ctl'), layoutSeg = $('ix-layout'), canvas = $('ix-canvas'), inset = $('ix-inset'), views = $('ix-views');
+  var help = $('ix-help'), loading = $('ix-loading'), egoName = $('ix-ego-name'), viewer = null, layout = 'panels', sceneState = 0, sceneCbs = [];
+  var insetWrap = $('ix-inset-wrap'), nobox = $('ix-nobox'), legend3d = $('ix-legend3d'), coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bgOnly = $('ix-bgonly'), onlyBg = false;   // "Background only": hide every object and the person in the 3D view 
+  var pathBtn = $('ix-path'), showPath = false;   // "Camera path": the robot's trail, key-frame frustums and floor wedge in the 3D view
+  // set automatically by the view: Ego or free flight (W A S D, arrows, wheel) turns it off, Top-down turns it on; the button overrides
+  function setPath(on) { showPath = !!on; pathBtn.setAttribute('aria-pressed', showPath ? 'true' : 'false'); if (viewer) viewer.setShowPath(showPath); }
+  function autoPath(mode) { if (mode === 'ego' || mode === 'free') setPath(false); else if (mode === 'top') setPath(true); }
+  var boxBtn = $('ix-box'), showBox = true;   // "Object box": the selected object's / person's box in the 3D view
+  // hover card: the object under the mouse in the 3D view (the viewer picks it when the camera is close enough and draws its box)
+  var card = $('ix-card'), cardKey = null;
+  function nice(s) { s = String(s || '').replace(/_/g, ' ').replace(/\s+\d+$/, '').trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+  function fillCard(h) {
+    var inf = h.info || {}, st = h.state || null, en = null, human = h.kind === 'human' || h.name === 'person';
+    ents.forEach(function (x) { if (x.key === h.name) en = x; });
+    var name = inf.name || (en && en.name) || (human ? 'Person' : nice(h.label || h.name));
+    var c = h.ctr, sz = st && st.size ? st.size : [h.hi[0] - h.lo[0], h.hi[1] - h.lo[1], h.hi[2] - h.lo[2]], rows = [];
+    if (!human) rows.push(['Category', nice(inf.category || h.label || '') || '–']);
+    rows.push(['Position', c.map(function (v) { return v.toFixed(2); }).join(', ') + ' m']);
+    rows.push([human ? 'Extent' : 'Size', sz.map(function (v) { return v.toFixed(2); }).join(' × ') + ' m']);
+    var mv = h.edit && (Math.hypot(h.edit.d[0], h.edit.d[1], h.edit.d[2]) > 0.005 || Math.abs(h.edit.th) > 0.002) ? h.edit : null, dth = mv ? mv.th * 180 / Math.PI : 0;
+    if (st && st.yaw != null && inf.node != null) rows.push(['Heading', Math.round((((st.yaw + dth) % 360) + 360) % 360) + '°']);   // (no heading for node-less groups: their yaw is only a splat fit)
+    var seen = st && st.seen != null ? st.seen : (en && steps[cur].seen ? steps[cur].seen[h.name] : null);
+    if (seen != null) rows.push(['Observed', Math.round(100 * seen) + '%']);
+    if (inf.states && inf.states.length) {
+      var b0 = inf.states[0].birth, upd = inf.states.filter(function (s) { return s.birth <= cur; }).length;
+      if (steps[b0]) rows.push(['First in belief', fmt(steps[b0].t)]);
+      if (!human && inf.node != null) rows.push(['Belief updates', String(upd)]);
+    }
+    if (mv) rows.push(['Moved by', Math.hypot(mv.d[0], mv.d[1], mv.d[2]).toFixed(2) + ' m, ' + Math.round(dth) + '°']);
+    var sub = human ? 'Person' : (inf.node != null ? 'Object · node ' + inf.node : 'Object');
+    card.innerHTML = '<p class="t"></p><p class="s' + (human ? ' human' : '') + '"><i></i></p><dl></dl>';
+    card.firstChild.textContent = name; card.childNodes[1].appendChild(document.createTextNode(sub));
+    var dl = card.lastChild;
+    rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+  }
+  function onHover(h, m) {
+    if (!h || !m || layout !== 'scene') { if (card) card.hidden = true; cardKey = null; return; }
+    var key = h.name + '|' + cur + '|' + (h.state ? h.state.birth : -1) + '|' + (h.edit ? h.edit.d.join(',') + ',' + h.edit.th : '');
+    if (key !== cardKey) { cardKey = key; fillCard(h); }
+    card.hidden = false;
+    var fw = card.parentNode.clientWidth, fh = card.parentNode.clientHeight, w = card.offsetWidth, hh = card.offsetHeight;
+    var x = m[0] + 16, y = m[1] + 16;
+    if (x + w > fw - 6) x = m[0] - w - 12; if (y + hh > fh - 6) y = m[1] - hh - 12;
+    card.style.left = Math.max(6, x) + 'px'; card.style.top = Math.max(6, y) + 'px';
+  }
+  var BG = [0.075, 0.08, 0.095];
+  canvas.style.background = 'rgb(' + BG.map(function (v) { return Math.round(255 * v); }).join(',') + ')';
+  var HELP = coarse ? { top: 'Drag sideways to turn the house', orbit: 'Drag sideways to turn the house', ego: 'Drag sideways to look around', free: 'Drag sideways to look around' }
+    : { top: 'Drag to turn the house · click, then scroll to zoom · click a nearby object to move it', orbit: 'Drag to turn the house · click, then scroll to zoom · click a nearby object to move it',
+        ego: 'Drag to look around · click, then W A S D to fly · click a nearby object to move it', free: 'W A S D or arrows to fly · Q E down, up · click a nearby object to move it' };
+  // moving objects (the viewer's selection): a click pauses and selects, the page shows the turn handle and an undo chip; play puts all back
+  var SELHELP = coarse ? 'Drag the object to move it · drag the round handle to turn it · tap elsewhere to let go'
+    : 'Drag the object to move it · drag the round handle to turn it · Esc or click elsewhere to let go · play puts it back';
+  var rotH = $('ix-rot-h'), undo = $('ix-undo'), selName = null;
+  function onSelect(name) {
+    selName = name || null;
+    if (selName) { touched(); stop(); }
+    help.textContent = selName ? SELHELP : HELP[viewer ? viewer.mode : 'ego'] || '';
+  }
+  function onEdit(on) { undo.hidden = !on || layout !== 'scene'; }
+  function avoidRects() {   // page overlays on the 3D view, in canvas px (the turn handle stays clear of them)
+    var c = canvas.getBoundingClientRect(), out = [];
+    [insetWrap, help, views, undo, nobox].forEach(function (el) {
+      if (!el || el.hidden) return; var r = el.getBoundingClientRect(); if (!r.width) return;
+      out.push([r.left - c.left, r.top - c.top, r.right - c.left, r.bottom - c.top]);
+    });
+    return out;
+  }
+  function onHandle(xy) {
+    var on = !!xy && layout === 'scene' && xy[0] > -20 && xy[1] > -20 && xy[0] < canvas.clientWidth + 20 && xy[1] < canvas.clientHeight + 20;
+    rotH.hidden = !on; if (on) { rotH.style.left = xy[0].toFixed(1) + 'px'; rotH.style.top = xy[1].toFixed(1) + 'px'; }
+  }
+  function boxNote() {
+    if (!viewer || layout !== 'scene' || onlyBg || !showBox) { nobox.hidden = true; return; }
+    var e = entity(ent); nobox.hidden = viewer.hasBox();
+    nobox.textContent = e.name + ' is not in the 3D scene belief at this step';
+  }
+  function highlightEnt() {
+    if (!viewer) return; var e = entity(ent);
+    viewer.highlight(!onlyBg && viewer.groupRange(ent) ? ent : null, e.kind === 'human' ? [0.95, 0.55, 0.22, 1] : [0.66, 0.45, 0.9, 1]);
+    boxNote();
+  }
+  function setOnlyBg(on) {
+    onlyBg = !!on; bgOnly.setAttribute('aria-pressed', onlyBg ? 'true' : 'false');
+    if (viewer) { viewer.showOnly(onlyBg ? ['background'] : null); highlightEnt(); viewer.redraw(); }
+  }
+  function setViewButtons(mode) {
+    var m = mode === 'orbit' ? 'top' : mode;
+    views.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.view === m ? 'true' : 'false'); });
+    help.textContent = selName ? SELHELP : HELP[mode] || '';
+  }
+  function sceneFailed() {
+    sceneState = 3; loading.hidden = true; layoutCtl.hidden = true; sceneCbs = []; if (layout === 'scene') setLayout('panels');
+  }
+  function loadScene(cb) {
+    if (sceneState === 2) { cb(); return; } if (sceneState === 3) return;
+    sceneCbs.push(cb); if (sceneState === 1) return;
+    sceneState = 1; loading.hidden = false;
+    var sc = document.createElement('script'); sc.src = base + M.scene;
+    sc.onload = function () {
+      setTimeout(function () {   // let the loading note paint before the decode
+        try { viewer = new SplatView(canvas, window.S3D, { onMode: function (m) { setViewButtons(m); autoPath(m); }, onHover: onHover, onSelect: onSelect, onEdit: onEdit, onHandle: onHandle, avoid: avoidRects, onStep: boxNote, onLost: sceneFailed, background: BG }); window.S3D = null; window.ixViewer = viewer; }
+        catch (err) { sceneFailed(); return; }
+        viewer.setTime(pos); viewer.setMode('ego', 0); setViewButtons('ego'); if (onlyBg) viewer.showOnly(['background']); setPath(viewer.mode === 'top' || viewer.mode === 'orbit');
+        sceneState = 2; loading.hidden = true; var cbs = sceneCbs; sceneCbs = []; cbs.forEach(function (f) { f(); });
+        if (M.thumbs && !window.IX_THUMBS) {   // the robot frames as data URIs, for the image inside the camera frustum
+          var ts = document.createElement('script'); ts.src = base + M.thumbs; ts.onload = function () { setThumb(cur); }; document.body.appendChild(ts);
+        }
+      }, 30);
+    };
+    sc.onerror = sceneFailed;
+    document.body.appendChild(sc);
+  }
+  function setLayout(l) {
+    layout = l; markTabs(layoutSeg, layoutSeg.querySelector('[data-layout="' + l + '"]'));
+    var sc = l === 'scene';
+    panel.classList.toggle('three', sc);
+    ego.hidden = sc; canvas.hidden = !sc; insetWrap.hidden = !sc; views.hidden = !sc; help.hidden = !sc; if (legend3d) legend3d.hidden = !sc; bgOnly.hidden = !sc; pathBtn.hidden = !sc; boxBtn.hidden = !sc; if (!sc && card) card.hidden = true; if (!sc) { rotH.hidden = true; undo.hidden = true; }
+    if (!sc) nobox.hidden = true;
+    egoName.textContent = sc ? "CoHAB" : "Robot's view";
+    if (sc) loadScene(function () { viewer.setTime(pos); highlightEnt(); viewer.redraw(); autoplay(); });
+    else { loading.hidden = true; boxNote(); }
+    go(pos, true);
+  }
+  // playback in real time (images: 2.5x, as the panels only change at whole steps)
+  var playing = false, raf = 0, lastNow = 0, interacted = false, visible = false, pausedOff = false;
+  function touched() { interacted = true; pausedOff = false; }
+  function frameLoop(now) {
+    raf = 0; if (!playing) return;
+    var dt = Math.min(0.1, (now - lastNow) / 1000); lastNow = now;
+    var i = Math.min(N - 2, Math.floor(pos)), d = Math.max(0.05, steps[i + 1].t - steps[i].t), speed = layout === 'scene' ? 1 : 2.5;
+    var np = pos + dt * speed / d;
+    if (np >= N - 1) { go(N - 1); stop(); return; }
+    go(np); raf = requestAnimationFrame(frameLoop);
+  }
+  function start() {
+    if (playing || N < 2) return;
+    if (viewer) viewer.resetEdits();   // play leaves the moving mode: objects back to CoHAB's belief
+    if (pos >= N - 1 - 1e-6) go(0);
+    playing = true; play.classList.add('playing'); play.setAttribute('aria-label', 'Pause'); play.setAttribute('aria-pressed', 'true');
+    lastNow = performance.now(); raf = requestAnimationFrame(frameLoop);
+  }
+  function stop() {
+    playing = false; if (raf) cancelAnimationFrame(raf); raf = 0;
+    play.classList.remove('playing'); play.setAttribute('aria-label', 'Play'); play.setAttribute('aria-pressed', 'false');
+  }
+  // the 3D stream starts by itself the first time the explorer is on screen (not after the reader has used it)
+  var autoDone = false;
+  function autoplay() {
+    if (autoDone || interacted || calm || layout !== 'scene' || !visible || sceneState !== 2) return;
+    autoDone = true; go(0); start();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        visible = e.intersectionRatio >= 0.35;
+        if (visible) { if (pausedOff) { pausedOff = false; start(); } autoplay(); }
+        else if (e.intersectionRatio < 0.1 && playing) { stop(); pausedOff = true; }   // pause off screen, resume on return
+      });
+    }, { threshold: [0, 0.1, 0.35, 0.6] }).observe($('ix'));
+  } else visible = true;
+  if (M.scene && window.SplatView && window.WebGL2RenderingContext) {
+    layoutCtl.hidden = false;
+    layoutSeg.querySelectorAll('[role=tab]').forEach(function (b) { b.addEventListener('click', function () { setLayout(b.dataset.layout); }); });
+    tabKeys(layoutSeg, function (b) { setLayout(b.dataset.layout); });
+    bgOnly.addEventListener('click', function () { setOnlyBg(!onlyBg); });
+    pathBtn.addEventListener('click', function () { setPath(!showPath); });
+    undo.addEventListener('click', function () { if (viewer) viewer.resetEdits(); undo.hidden = true; canvas.focus({ preventScroll: true }); });
+    boxBtn.addEventListener('click', function () { showBox = !showBox; boxBtn.setAttribute('aria-pressed', showBox ? 'true' : 'false'); if (viewer) viewer.setShowBox(showBox); boxNote(); });
+    views.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () { if (!viewer) return; setViewButtons(b.dataset.view); viewer.setMode(b.dataset.view); canvas.focus({ preventScroll: true }); });
+    });
+    // open on the 3D belief, except where WebGL runs in software (seconds per frame): there the images come first
+    var near = function () { if (layout !== 'scene' && (window.IX_FORCE_3D || !SplatView.isSoftware())) setLayout('scene'); };
+    if ('IntersectionObserver' in window) {
+      var io3 = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io3.disconnect(); near(); } }, { rootMargin: '900px 0px' });
+      io3.observe($('ix'));
+    } else near();
+  }
+  play.addEventListener('click', function () { touched(); if (playing) stop(); else start(); });
+  slider.addEventListener('input', function () { touched(); stop(); go(+slider.value); });
+  slider.addEventListener('keydown', function (ev) {
+    var i = Math.floor(pos + 1e-6), up = pos - i > 1e-6 ? i + 1 : i + 1, dn = pos - i > 1e-6 ? i : i - 1, t = null;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') t = up; else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') t = dn;
+    else if (ev.key === 'PageUp') t = i + 5; else if (ev.key === 'PageDown') t = i - 5; else if (ev.key === 'Home') t = 0; else if (ev.key === 'End') t = N - 1;
+    if (t == null) return;
+    ev.preventDefault(); touched(); stop(); go(t);
+  });
+  function rotate(by) {
+    var e = entity(ent); if (!(e.az && e.az.length)) return;
+    azIdx[ent] = ((azIdx[ent] + by) % e.az.length + e.az.length) % e.az.length;
+    if (e.sprite) placeSprite(e); else { var src = shapeSrc(steps[cur], ent); if (src) shape.src = base + src; }
+    rotAria();
+    if (!rotUsed) { rotUsed = true; rotChip.hidden = true; }
+  }
+  var drag = null;
+  shapeFrame.addEventListener('pointerdown', function (ev) {
+    var e = entity(ent); if (!(e.az && e.az.length) || shape.hidden) return;
+    drag = { x: ev.clientX, a: azIdx[ent] }; shapeFrame.setPointerCapture(ev.pointerId); shapeFrame.classList.add('dragging');
+    preloadTurntable(ent, steps[cur]);
+  });
+  shapeFrame.addEventListener('pointermove', function (ev) {
+    if (!drag) return; var e = entity(ent), n = e.az.length, step = Math.max(14, shapeFrame.clientWidth / (1.5 * n));
+    var a = ((drag.a - Math.round((ev.clientX - drag.x) / step)) % n + n) % n;
+    if (a !== azIdx[ent]) rotate(a - azIdx[ent]);
+  });
+  function endDrag() { drag = null; shapeFrame.classList.remove('dragging'); }
+  shapeFrame.addEventListener('pointerup', endDrag); shapeFrame.addEventListener('pointercancel', endDrag);
+  shapeFrame.addEventListener('keydown', function (ev) {
+    if (!shapeFrame.classList.contains('rotatable')) return;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); preloadTurntable(ent, steps[cur]); rotate(ev.key === 'ArrowRight' ? -1 : 1); }
+  });
+  pos = Math.max(0, Math.min(N - 1, +M.start || 0));
+  select(ent);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.153
+Here is how CoHAB works.
+
+2
+00:00:03.483 --> 00:00:06.648
+CoHAB keeps its belief about the scene in three parts.
+
+3
+00:00:07.298 --> 00:00:12.092
+The background is a 3D map of the static home, built where the robot has looked.
+
+4
+00:00:12.742 --> 00:00:16.026
+The human belief holds who she is, and where she may be.
+
+5
+00:00:17.293 --> 00:00:22.797
+The object belief holds what each object is, its completed 3D shape, and where it is.
+
+6
+00:00:25.536 --> 00:00:30.010
+As she carries the chair in view, the human and the moving object can be tracked.
+
+7
+00:00:35.353 --> 00:00:37.358
+Each new view updates the belief.
+
+8
+00:00:38.008 --> 00:00:40.243
+The background grows where the robot looks.
+
+9
+00:00:40.893 --> 00:00:46.202
+Out of sight, her location spreads; views with nobody in them remove that probability.
+
+10
+00:00:46.852 --> 00:00:51.468
+And as new parts of an object come into view, they replace the imagined ones.
+
+11
+00:00:54.943 --> 00:00:57.302
+Seen again, her location collapses.
+
+12
+00:00:57.952 --> 00:00:59.785
+Out of view, it spreads again.
+
+13
+00:01:00.435 --> 00:01:05.111
+All parts fold into one belief, from which we draw complete scenes, in order:
+
+14
+00:01:05.761 --> 00:01:07.110
+first the background,
+
+15
+00:01:11.161 --> 00:01:13.619
+next, the humans, given the background,
+
+16
+00:01:14.269 --> 00:01:16.705
+and last, the objects, given the humans.
+
+17
+00:01:19.923 --> 00:01:26.004
+Each draw is a different, plausible scene, with the person and the objects she moved following the belief.
+
+18
+00:01:27.476 --> 00:01:32.572
+CoHAB's belief continues updating, as the robot explores and the person moves.
+
